@@ -23,7 +23,8 @@ button{font-family:inherit}
 .top .who{font-size:13px;color:#cddced}
 
 /* ── 탭 ─────────────────────────────── */
-.tabs{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:2px;padding:0 18px;position:sticky;top:58px;z-index:30;overflow-x:auto}
+.tabs{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:2px;padding:0 18px;position:sticky;top:58px;z-index:30;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.tabs::-webkit-scrollbar{display:none}
 .tabs a{padding:15px 16px;font-size:15px;font-weight:700;color:#5b6a7a;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:7px}
 .tabs a.on{color:var(--navy);border-bottom-color:var(--gold)}
 .tabs a .cnt{font-weight:700;color:#8b97a4;font-size:12px;background:#eef1f5;border-radius:20px;padding:1px 8px}
@@ -133,7 +134,8 @@ td.c-note{white-space:normal;min-width:260px;max-width:420px;color:#3d4d5e;font-
   .kpi{padding:11px 12px 10px}
   .kpi .v{font-size:22px}
   .tools input[type=search]{min-width:0;width:100%}
-  .tools select{flex:1;min-width:0}
+  .tools select{flex:1 1 100%;min-width:0;width:100%}
+  .tools .chip{flex:0 0 auto}
   .tablewrap{display:none}
   .cards{display:block}
   .panel>header{padding:12px 13px}
