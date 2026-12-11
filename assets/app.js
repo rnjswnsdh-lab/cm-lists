@@ -192,7 +192,7 @@
 
     var secChips = [{ v: 'ALL', label: '전체', n: ASSETS.length }, { v: '오피스', label: '오피스', n: off },
       { v: '물류', label: '물류', n: log }, { v: '호텔', label: '호텔', n: hot }];
-    var statChips = [{ v: 'ALL', label: '전체', n: ASSETS.length }, { v: '만기·매각예정', label: '만기·매각예정', n: keep },
+    var statChips = [{ v: 'ALL', label: '상태 전체', n: ASSETS.length }, { v: '만기·매각예정', label: '만기·매각예정', n: keep },
       { v: '매각철회', label: '매각철회', n: ASSETS.filter(function (a) { return a.grp === '매각철회'; }).length },
       { v: '거래진행중', label: '거래 진행', n: ASSETS.filter(function (a) { return a.grp === '거래진행중'; }).length }];
 
