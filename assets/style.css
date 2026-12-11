@@ -69,7 +69,8 @@ main{padding:22px 24px 64px;max-width:1560px;margin:0 auto}
 
 .tablewrap{overflow:auto;max-height:64vh;border-top:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-thead th{position:sticky;top:0;background:#f3f6f9;text-align:left;font-size:12.5px;color:#5a6a7b;font-weight:800;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:2;cursor:pointer;user-select:none}
+thead th{position:sticky;top:0;background:#f3f6f9;text-align:left;font-size:12.5px;color:#5a6a7b;font-weight:800;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:2;user-select:none}
+thead th[data-sort]{cursor:pointer}
 thead th .ar{font-size:10px;color:#9aa8b6;margin-left:3px}
 thead th.sorted{color:var(--navy)}
 tbody td{padding:10px 12px;border-bottom:1px solid #eef1f5;vertical-align:middle;white-space:nowrap}
