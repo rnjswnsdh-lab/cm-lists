@@ -179,6 +179,8 @@
     var log = ASSETS.filter(function (a) { return a.sec === '물류'; }).length;
     var hot = ASSETS.filter(function (a) { return a.sec === '호텔'; }).length;
     var keep = ASSETS.filter(function (a) { return a.grp === '만기·매각예정'; }).length;
+    var cancel = ASSETS.filter(function (a) { return a.grp === '매각철회'; }).length;
+    var live = ASSETS.filter(function (a) { return a.grp === '거래진행중'; }).length;
     var refHot = REF.filter(function (a) { return a.sec === '호텔'; }).length;
 
     var list = ASSETS.filter(function (a) {
@@ -195,13 +197,13 @@
       { v: '거래진행중', label: '거래 진행', n: ASSETS.filter(function (a) { return a.grp === '거래진행중'; }).length }];
 
     var h = '<div class="pagehead"><div><h1>물건 프로덕트 — 2027 만기 도래</h1>' +
-      '<p class="desc">2027년 만기·매각 도래 오피스 ' + off + '건, 물류 ' + log + '건 — 내년 예상 매물의 실체</p>' +
+      '<p class="desc">2027년 만기 도래 오피스 ' + off + '건 · 물류 ' + log + '건 — 매각 철회 ' + cancel + '건 포함</p>' +
       '<p class="sub">통합 물건 DB의 만기 스케줄에서 2027년이 잡힌 건만 추렸습니다. 호텔은 2027 만기 건이 없어 준공·개관 일정만 참고로 붙였습니다.</p></div>' +
       '<div class="sp"></div><div class="asof">기준 2026-12-11 · 통합 물건 DB</div></div>';
-    h += '<div class="kpis">' + kpi('2027 만기·매각', keep + '건', '오피스 14 · 물류 1', 'gold') +
-      kpi('오피스', off + '건', '만기 도래 오피스', 'blue') +
-      kpi('물류', log + '건', '이천 설성물류센터', 'green') +
-      kpi('2027 준공·개관', REF.length + '건', '호텔 ' + refHot + ' · 물류·오피스', 'amber') + '</div>';
+    h += '<div class="kpis">' + kpi('만기·매각예정', keep + '건', '오피스 14 · 물류 1', 'gold') +
+      kpi('매각 철회', cancel + '건', '만기 2027 · 재착수 예상', 'blue') +
+      kpi('거래 진행', live + '건', 'INNO88타워 입찰', 'green') +
+      kpi('2027 준공·개관', REF.length + '건', '호텔 ' + refHot + ' 포함 참고', 'amber') + '</div>';
 
     h += '<div class="panel"><header><h2>2027 만기 도래 목록</h2><span class="sp"></span>' +
       '<span class="muted">' + list.length + '건</span></header><div class="body">';
@@ -232,11 +234,11 @@
     h += '</div></div>';
 
     h += '<div class="panel"><header><h2>참고 — 2027 준공·개관 예정</h2><span class="sp"></span><span class="muted">만기 도래 아님</span></header><div class="body">' +
-      '<div class="tablewrap" style="max-height:none"><table><thead><tr><th>구분</th><th>자산명</th><th>권역</th><th>일정</th><th>비고</th></tr></thead><tbody>' +
+      '<div class="tablewrap" style="max-height:none"><table><thead><tr><th>구분</th><th>자산명</th><th>권역</th><th>일정</th><th>규모·메모</th></tr></thead><tbody>' +
       REF.map(function (a) {
-        return '<tr data-kind="asset" data-id="' + esc(a.id) + '"><td><span class="tag ' + (a.sec === '호텔' ? 'hot' : 'log') + '">' + esc(a.sec) + '</span></td>' +
+        return '<tr data-kind="asset" data-id="' + esc(a.id) + '"><td><span class="tag ' + (a.sec === '호텔' ? 'hot' : a.sec === '오피스' ? 'off' : 'log') + '">' + esc(a.sec) + '</span></td>' +
           '<td class="c-name">' + esc(a.name) + '</td><td>' + esc(a.region || '-') + '</td><td>' + esc(a.ref) + '</td>' +
-          '<td class="c-note">' + esc(String(a.note || '').slice(0, 90)) + '</td></tr>';
+          '<td class="c-note">' + esc(a.desc || String(a.note || '').slice(0, 90)) + '</td></tr>';
       }).join('') + '</tbody></table></div></div></div>';
 
     h += '<p class="foot-note">면적은 소스의 매각면적·연면적 표기를 그대로 쓴 값입니다. 비어 있는 칸은 소스에 값이 없는 항목입니다.</p>';
@@ -285,6 +287,10 @@
       return pass(st.q, [x.name, x.sgg, x.sido, x.stage, x.op, x.deal]);
     });
     list = sortBy(list, st.key, st.dir, ['mw', 'gfa'].indexOf(st.key) >= 0);
+    if (st.key === 'region') {
+      var rank = { '서울': 1, '수도권': 2, '충청': 3, '호남': 4, '영남': 5, '강원·제주': 6 };
+      list.sort(function (a, b) { return ((rank[a.region] || 9) - (rank[b.region] || 9)) * (st.dir > 0 ? 1 : -1); });
+    }
 
     var regChips = [{ v: 'ALL', label: '전체', n: DC.length }].concat(REGIONS.map(function (r) { return { v: r, label: r, n: cnt[r] }; }));
     var types = ['인허가', '기존DC', '거래', '국공유지·공공후보지', '민간공매·유휴부지'];
